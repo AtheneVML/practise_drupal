@@ -1,0 +1,12 @@
+<?php
+
+/**
+ *
+ */
+
+/**
+ * Implements hook_cron().
+ */
+function custom_one_crom() {
+
+}

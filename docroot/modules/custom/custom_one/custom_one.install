@@ -1,0 +1,42 @@
+<?php
+
+function custom_one_schema(){
+  $schema['accounting_entries'] = [
+    'description' => 'Stores accounting journal entries.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key: Unique entry ID.',
+      ],
+      'entry_date' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'description' => 'Entry date stored as a UNIX timestamp.',
+      ],
+      'account_number' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'description' => 'Associated account number.',
+      ],
+      'entry_amount' => [
+        'type' => 'float',
+        'not null' => TRUE,
+        'description' => 'Transaction amount.',
+      ],
+      'entry_type' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Type of entry (e.g., Revenue, Expense).',
+      ],
+      'entry_action' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Action type: Dr (Debit) or Cr (Credit).',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+}
